@@ -15,12 +15,10 @@
 
 export const PURCHASES_CONFIG = {
   // RevenueCat public API key for the iOS app (starts with "appl_").
-  // TODO(A級): not issued yet. The A-grade app needs its own RevenueCat
-  // project/app entry; fill in the A-grade iOS key here once issued.
-  // While empty, purchases stay "unavailable" and the app uses the
-  // preview fallback (see purchases.ts) — the purchase button never
-  // errors, it just cannot complete a real purchase.
-  revenueCatIosApiKey: "",
+  // A-grade RevenueCat project "CPP Quiz A" (set 2026-12-01, verified
+  // against the RevenueCat API: current offering "default" with the
+  // $rc_lifetime package pointing at jp.cppquiz.cppa.full_unlock).
+  revenueCatIosApiKey: "appl_UtaeTganvyVYqFAYddpZBpXSzTF",
   // RevenueCat public API key for a future Android app (starts with "goog_").
   revenueCatAndroidApiKey: "",
   // RevenueCat entitlement identifier that grants full access.
