@@ -95,7 +95,7 @@ workflows:
         # created. Replace this placeholder with the numeric id once the
         # record exists (App Store Connect → the app → App Information).
         # Do NOT reuse the B-grade app's id.
-        APP_STORE_APP_ID: "TODO_A_GRADE_APP_ID"
+        APP_STORE_APP_ID: "6841482345"
         BUNDLE_ID: "jp.cppquiz.cppa"
     scripts:
       - name: Install dependencies
