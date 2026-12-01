@@ -173,14 +173,13 @@ function buildDiagnosticPool<T>(rows: T[]): T[] {
 }
 
 // Mock exam (本番モード（模試）).
-// TODO(A級): the official A-grade exam format (question count and time
-// limit) is NOT yet verified. The values below are PLACEHOLDERS borrowed
-// from the B-grade exam (90 questions / 87 minutes) so the mode works;
-// replace them once the official A-grade format is confirmed — do not
-// treat them as the real A-grade specification.
-const MOCK_QUESTION_COUNT = 90;
-const MOCK_TIME_LIMIT_SEC = 87 * 60;
-// Display-only yardstick: the official pass line is not published.
+// Official A-grade format (JMA, verified 2026-12-01 from
+// https://edu.jma.or.jp/cpp/etc): 40 questions / 90 minutes total
+// (survey time included), pass line 550 of 800 scaled points.
+const MOCK_QUESTION_COUNT = 40;
+const MOCK_TIME_LIMIT_SEC = 90 * 60;
+// Display-only yardstick: the official pass line is a scaled score
+// (550/800 ≈ 69%), so the app shows a raw 70% correct rate as a guide.
 const MOCK_PASS_YARDSTICK_PCT = 70;
 
 type Session = {
@@ -1099,8 +1098,7 @@ export function App() {
     } else if (mode === "mock") {
       if (!unlocked) return;
       // Random draw from the whole production bank (samples excluded).
-      // Question count is the MOCK_QUESTION_COUNT placeholder (see the
-      // TODO at its definition about the unverified A-grade format).
+      // Question count follows the official A-grade format (40).
       ids = shuffled(productionRows)
         .slice(0, MOCK_QUESTION_COUNT)
         .map((q) => q.id);
@@ -2245,7 +2243,7 @@ export function App() {
                   <span className="block text-base font-bold">本番モード（模試）</span>
                   <span className="block text-xs opacity-85">
                     本番問題{productionRows.length}問からランダムに
-                    {MOCK_QUESTION_COUNT}問 ・ 制限時間{MOCK_TIME_LIMIT_SEC / 60}分。一気通貫に解きます（中断するとその回は破棄されます）。問題数と制限時間は仮設定です
+                    {MOCK_QUESTION_COUNT}問 ・ 制限時間{MOCK_TIME_LIMIT_SEC / 60}分。本試験と同じ形式で一気通貫に解きます（中断するとその回は破棄されます）
                   </span>
                   {!unlocked && (
                     <span className="mt-1 block text-xs font-semibold opacity-85">
@@ -2686,7 +2684,7 @@ export function App() {
               本番モード（模試）の履歴
             </h2>
             <p className="mt-1 text-xs text-[var(--dim)]">
-              実施回数 {data?.mockExamCount ?? 0} 回 ・ 合格ラインは公式未公表のため、正答率70%を目安として表示しています（公式の基準ではありません）。
+              実施回数 {data?.mockExamCount ?? 0} 回 ・ 公式の合格基準は800点満点中550点（換算スコア）です。本アプリでは正答率70%を目安として表示しています。
             </p>
             {(data?.mockExamHistory ?? []).length === 0 ? (
               <p className="mt-3 text-sm text-[var(--dim)]">
