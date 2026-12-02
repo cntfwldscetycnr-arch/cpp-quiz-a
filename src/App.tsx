@@ -146,7 +146,7 @@ type SessionMode =
 // Total size of the bundled production bank (863 chapter questions +
 // 240 management-guide questions).
 // In the static build the bank ships with the app, so this is informational.
-const PRODUCTION_QUESTION_TOTAL = 1103;
+const PRODUCTION_QUESTION_TOTAL = 1171;
 
 // 実力診断 (free-tier entry point of the freemium funnel): a 20-question
 // set drawn at random from the whole range. No time limit; answers are
@@ -2062,7 +2062,7 @@ export function App() {
         {home.isPending || (data && data.totalQuestions === 0) || importing ? (
           <p className="py-16 text-center text-sm text-[var(--dim)]">
             {importing && !home.isPending
-              ? "本番問題（1,103問）を取り込んでいます…"
+              ? "本番問題（1,171問）を取り込んでいます…"
               : "問題を読み込んでいます…"}
           </p>
         ) : home.error || importProduction.isError ? (

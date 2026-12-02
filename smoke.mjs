@@ -56,7 +56,7 @@ function clickButtonByText(text) {
 // --- Home ---
 await waitForText("実力診断（無料");
 check("home shows diagnostic card", true);
-check("home hero shows 1103 production questions", bodyText().includes("1103"));
+check("home hero shows 1171 production questions", bodyText().includes("1171"));
 check("mock gated while locked", bodyText().includes("全問解放で利用できます"));
 check("unlock card visible", bodyText().includes("全問解放する"));
 
