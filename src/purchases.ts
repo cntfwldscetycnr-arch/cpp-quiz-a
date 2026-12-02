@@ -40,8 +40,12 @@ export type RestoreOutcome =
 type UnlockListener = (unlocked: boolean) => void;
 const listeners = new Set<UnlockListener>();
 
+type PriceListener = (price: string | null) => void;
+const priceListeners = new Set<PriceListener>();
+
 let initialised = false;
 let currentUnlocked = readCachedUnlock();
+let currentPriceString: string | null = null;
 
 function readCachedUnlock(): boolean {
   try {
@@ -101,6 +105,39 @@ export function subscribeUnlock(listener: UnlockListener): () => void {
   };
 }
 
+// Localised price of the unlock product (e.g. "¥2,980"), read from the
+// current offering. Null until the offering has been fetched — the UI
+// must never show a placeholder price in the meantime.
+export function getCachedPrice(): string | null {
+  return currentPriceString;
+}
+
+export function subscribePrice(listener: PriceListener): () => void {
+  priceListeners.add(listener);
+  return () => {
+    priceListeners.delete(listener);
+  };
+}
+
+function applyPrice(price: string | null): void {
+  if (price === currentPriceString) return;
+  currentPriceString = price;
+  for (const listener of priceListeners) listener(price);
+}
+
+async function refreshUnlockPrice(): Promise<void> {
+  if (!isPurchasesAvailable()) return;
+  try {
+    const pkg = await findUnlockPackage();
+    const raw = (pkg?.product as { priceString?: unknown } | undefined)
+      ?.priceString;
+    applyPrice(typeof raw === "string" && raw.length > 0 ? raw : null);
+  } catch {
+    // Keep the last known price; the purchase sheet shows the real
+    // price regardless.
+  }
+}
+
 function hasFullAccess(info: CustomerInfo): boolean {
   const active = info.entitlements?.active ?? {};
   return active[PURCHASES_CONFIG.entitlementId] !== undefined;
@@ -139,6 +176,7 @@ export async function initPurchases(): Promise<void> {
     });
     const { customerInfo } = await Purchases.getCustomerInfo();
     applyUnlocked(hasFullAccess(customerInfo));
+    await refreshUnlockPrice();
   } catch {
     // SDK setup failed (e.g. offline on first launch): keep the cached
     // state; a later purchase/restore attempt will surface errors then.
@@ -155,6 +193,7 @@ export async function refreshUnlockState(): Promise<boolean> {
   try {
     const { customerInfo } = await Purchases.getCustomerInfo();
     applyUnlocked(hasFullAccess(customerInfo));
+    await refreshUnlockPrice();
   } catch {
     // Keep the last known state.
   }

@@ -8,6 +8,7 @@
 // app uses — nothing else reads the storage keys or the SDK directly.
 
 import {
+  getCachedPrice,
   getCachedUnlock,
   initPurchases,
   isPurchasesAvailable,
@@ -15,6 +16,7 @@ import {
   refreshUnlockState,
   restoreFullAccess,
   setDevUnlockOverride,
+  subscribePrice,
   subscribeUnlock,
   type PurchaseOutcome,
   type RestoreOutcome,
@@ -41,6 +43,19 @@ export function initEntitlement(onChange: (unlocked: boolean) => void): () => vo
 // True when a real App Store purchase can run on this build/device.
 export function purchasesAvailable(): boolean {
   return isPurchasesAvailable();
+}
+
+// Localised price of the unlock product (e.g. "¥2,980"), or null until
+// the offering has been fetched. The UI shows the price only when this
+// returns a value — never a placeholder.
+export function getUnlockPrice(): string | null {
+  return getCachedPrice();
+}
+
+export function subscribeUnlockPrice(
+  listener: (price: string | null) => void,
+): () => void {
+  return subscribePrice(listener);
 }
 
 // Purchase flow for the full-unlock IAP. In preview / pre-key builds the

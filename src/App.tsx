@@ -3,12 +3,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, type ApiResponse } from "./api";
 import {
   FREE_POOL_QUESTION_LIMIT,
+  getUnlockPrice,
   initEntitlement,
   isUnlocked,
   purchaseUnlock,
   purchasesAvailable,
   restoreUnlock,
   setUnlockedDev,
+  subscribeUnlockPrice,
 } from "./entitlement";
 import {
   buildFeedback,
@@ -692,6 +694,12 @@ export function App() {
     setDailyGoalState(getDailyGoal());
   };
   const [purchaseBusy, setPurchaseBusy] = useState(false);
+  // Localised unlock price from the store offering ("¥2,980"); null
+  // until fetched, in which case the button shows no price at all.
+  const [unlockPrice, setUnlockPrice] = useState<string | null>(() =>
+    getUnlockPrice(),
+  );
+  useEffect(() => subscribeUnlockPrice((p) => setUnlockPrice(p)), []);
   const [purchaseNote, setPurchaseNote] = useState<string | null>(null);
   const [sessionFeedback, setSessionFeedback] = useState<Feedback | null>(null);
 
@@ -1419,7 +1427,11 @@ export function App() {
                 disabled={purchaseBusy}
                 className="mt-3 w-full rounded-full bg-[var(--signal)] px-4 py-3 text-base font-bold text-[var(--signal-text)] shadow-[0_4px_12px_rgba(255,138,0,0.4)] disabled:opacity-60"
               >
-                {purchaseBusy ? "処理中…" : "全問解放する（価格は準備中）"}
+                {purchaseBusy
+                  ? "処理中…"
+                  : unlockPrice
+                    ? `全問解放する（${unlockPrice}）`
+                    : "全問解放する"}
               </button>
               <button
                 type="button"
@@ -2036,7 +2048,7 @@ export function App() {
                 muse-te3l@muse.ai
               </a>
             </li>
-            <li className="text-[var(--dim)]">バージョン 1.1</li>
+            <li className="text-[var(--dim)]">バージョン 1.0</li>
           </ul>
         </section>
       </div>
@@ -2424,7 +2436,7 @@ export function App() {
                     全{PRODUCTION_QUESTION_TOTAL}問＋本番モード（模試）を解放
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
-                    買い切りで、章別の全問題と{MOCK_QUESTION_COUNT}問の模試が使えるようになります。価格は準備中です。
+                    買い切りで、章別の全問題と{MOCK_QUESTION_COUNT}問の模試が使えるようになります。
                   </p>
                   <button
                     type="button"
@@ -2432,7 +2444,11 @@ export function App() {
                     disabled={purchaseBusy}
                     className="mt-3 w-full rounded-full bg-[var(--signal)] px-4 py-3 text-base font-bold text-[var(--signal-text)] shadow-[0_4px_12px_rgba(255,138,0,0.4)] disabled:opacity-60"
                   >
-                    {purchaseBusy ? "処理中…" : "全問解放する（価格は準備中）"}
+                    {purchaseBusy
+                  ? "処理中…"
+                  : unlockPrice
+                    ? `全問解放する（${unlockPrice}）`
+                    : "全問解放する"}
                   </button>
                   <button
                     type="button"

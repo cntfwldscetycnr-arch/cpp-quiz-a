@@ -58,7 +58,7 @@ await waitForText("実力診断（無料");
 check("home shows diagnostic card", true);
 check("home hero shows 1103 production questions", bodyText().includes("1103"));
 check("mock gated while locked", bodyText().includes("全問解放で利用できます"));
-check("unlock card visible", bodyText().includes("全問解放する（価格は準備中）"));
+check("unlock card visible", bodyText().includes("全問解放する"));
 
 // --- Restore attempt while locked (preview fallback path) ---
 clickButtonByText("購入を復元する");
@@ -131,8 +131,8 @@ quitBtn.click();
 await sleep(400);
 
 // --- Purchase-button unlock (preview fallback) -> mock starts ---
-await waitForText("全問解放する（価格は準備中）");
-clickButtonByText("全問解放する（価格は準備中）");
+await waitForText("全問解放する");
+clickButtonByText("全問解放する");
 await sleep(300);
 check("unlock reflected on home", bodyText().includes("全問・全モードが解放されています"));
 check(
