@@ -3,6 +3,7 @@
     "@capacitor/core": "^8.6.3",
     "@capacitor/ios": "^8.6.3",
     "@capacitor/local-notifications": "^8.3.1",
+    "@capawesome/capacitor-app-review": "^8.1.0",
     "@revenuecat/purchases-capacitor": "^15.0.0",
     "@tanstack/react-query": "5.100.10",
     "react": "19.2.5",

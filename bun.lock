@@ -8,6 +8,7 @@
         "@capacitor/core": "^8.6.3",
         "@capacitor/ios": "^8.6.3",
         "@capacitor/local-notifications": "^8.3.1",
+        "@capawesome/capacitor-app-review": "^8.1.0",
         "@revenuecat/purchases-capacitor": "^15.0.0",
         "@tanstack/react-query": "5.100.10",
         "react": "19.2.5",
@@ -33,6 +34,8 @@
     "@capacitor/ios": ["@capacitor/ios@8.6.3", "", { "peerDependencies": { "@capacitor/core": "^8.6.0" } }, "sha512-6J51zrE2pjH5SuQJ7n8WfffDGKeK1N504cydhxiuY5R0gfndyIajnhmhPlyA6BYKXObVC3ylwXPBdwFiInGvTA=="],
 
     "@capacitor/local-notifications": ["@capacitor/local-notifications@8.3.1", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-F7zu/+p/mIR958YP4axOkeI5hBKRaXDyYjbNPrAil2wWfd7OxScPSTvP9t85NpQ0eULVRu0/sntoxOg6ck477A=="],
+
+    "@capawesome/capacitor-app-review": ["@capawesome/capacitor-app-review@8.1.0", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-4dOHBEzVZY9p61V2WaiuqyvkyuPFlkZUOCsKjXlVlMuWHCFe6fUDrC6VAan3aE9vHGmkeHYgVI4L0WYUB07weA=="],
 
     "@ionic/cli-framework-output": ["@ionic/cli-framework-output@2.2.8", "", { "dependencies": { "@ionic/utils-terminal": "2.3.5", "debug": "^4.0.0", "tslib": "^2.0.1" } }, "sha512-TshtaFQsovB4NWRBydbNFawql6yul7d5bMiW1WYYf17hd99V6xdDdk3vtF51bw6sLkxON3bDQpWsnUc9/hVo3g=="],
 

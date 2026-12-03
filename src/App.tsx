@@ -18,6 +18,7 @@ import {
   type Feedback,
   type RunAnswerInput,
 } from "./feedback";
+import { APP_VERSION, REVIEW_URL, maybeRequestReview } from "./review";
 import { SAMPLE_QUESTIONS } from "./sampleQuestions";
 import {
   getReminderPref,
@@ -1210,6 +1211,7 @@ export function App() {
     setConfirmSubmitMock(false);
     setSession({ ...session, results, finished: true, elapsedSec, timedOut });
     queryClient.invalidateQueries({ queryKey: ["home"] });
+    void maybeRequestReview("mock");
   }
 
   function requestSubmitMock() {
@@ -1311,6 +1313,9 @@ export function App() {
             ),
           }),
         );
+      }
+      if (session.mode === "diagnostic") {
+        void maybeRequestReview("diagnostic");
       }
       setSession({ ...session, finished: true, questionShownAt: Date.now() });
       queryClient.invalidateQueries({ queryKey: ["home"] });
@@ -2039,6 +2044,16 @@ export function App() {
                 特定商取引法に基づく表記
               </a>
             </li>
+            <li>
+              <a
+                href={REVIEW_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-[var(--accent)]"
+              >
+                アプリを評価する（App Store）
+              </a>
+            </li>
             <li className="text-[var(--text)]">
               サポート連絡先：
               <a
@@ -2048,7 +2063,7 @@ export function App() {
                 muse-te3l@muse.ai
               </a>
             </li>
-            <li className="text-[var(--dim)]">バージョン 1.0</li>
+            <li className="text-[var(--dim)]">バージョン {APP_VERSION}</li>
           </ul>
         </section>
       </div>
