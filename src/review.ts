@@ -1,7 +1,7 @@
 import { Capacitor } from "@capacitor/core";
 
 // Keep in sync with MARKETING_VERSION in the iOS project.
-export const APP_VERSION = "1.1";
+export const APP_VERSION = "1.2";
 
 // App Store "write a review" page for this app (App ID 6841482345).
 export const REVIEW_URL =
